@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL")
+}
+
+enum FileType    { IMAGE VIDEO }
+enum Status      { PENDING APPROVED REJECTED }
+enum EntryMethod { QR NFC DIRECT }
+
+model User {
+  id           String      @id @default(uuid())
+  clerkId      String      @unique
+  name         String
+  user_agent   String      @default("")
+  entry_method EntryMethod @default(DIRECT)
+  createdAt    DateTime    @default(now())
+  media        Media[]
+}
+
+model Media {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  filename      String
+  file_type     FileType
+  mime_type     String
+  size_bytes    Int
+  status        Status   @default(PENDING)
+  trend_score   Float    @default(0)
+  storage_path  String
+  public_url    String   @default("")
+  remote_synced Boolean  @default(true)
+  likes         Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([status])
+  @@index([trend_score(sort: Desc)])
+  @@index([userId])
+}
+
+model Metrics {
+  id                 String   @id @default(uuid())
+  timestamp          DateTime @default(now())
+  active_connections Int      @default(0)
+  throughput_mbps    Float    @default(0)
+  cpu_usage          Float    @default(0)
+  pending_count      Int      @default(0)
+  approved_count     Int      @default(0)
+  rejected_count     Int      @default(0)
+
+  @@index([timestamp(sort: Desc)])
+}
