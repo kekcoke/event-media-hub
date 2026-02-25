@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+build/
+.env*
+prisma/migrations/dev.db
+nginx/certs/
+*.pem
+*.key
+*.crt
+docker-compose.override.yml
+.vercel/
+next-env.d.ts
+*.tsbuildinfo

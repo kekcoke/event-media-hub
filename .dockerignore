@@ -1,0 +1,14 @@
+node_modules/
+.next/
+build/
+.env*
+*.test.ts
+*.spec.tsx
+coverage/
+jest.config.*
+.github/
+docs/
+*.md
+nginx/certs/
+.vscode/
+.idea/
